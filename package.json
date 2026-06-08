@@ -1,0 +1,30 @@
+{
+  "name": "pfa_backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^1.41.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dns2": "^3.0.0",
+    "dotenv": "^17.2.4",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "jwks-rsa": "^4.0.1",
+    "mongoose": "^9.6.3",
+    "morgan": "^1.10.1",
+    "multer": "^2.1.0",
+    "multer-storage-cloudinary": "^4.0.0",
+    "nodemailer": "^8.0.1"
+  },
+  "type": "module"
+}

@@ -1,0 +1,161 @@
+@startuml
+
+' Skin and styling
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor White
+  BorderColor Black
+  ArrowColor Black
+}
+
+' Enumerations
+enum VehicleType {
+  VAN
+  CAR
+  BIKE
+}
+
+enum DeliveryStatus {
+  PENDING
+  ACCEPTED
+  PICKED_UP
+  IN_TRANSIT
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  CASH
+  CARD
+}
+
+' Main classes
+class User {
+  + id: String
+  + fullname: String
+  + email: String
+  + password: String
+  + phoneNumber: String
+  + profilePicture: String
+  + createdAt: Date
+  + isActive: Boolean
+}
+
+class Coordinates {
+  + latitude: Double
+  + longitude: Double
+}
+
+class Admin {
+  + adminRole: String
+  + permissions: String[]
+  + managedRegion: String
+}
+
+class Sender {
+  + defaultPickupAddress: Address
+  + totalOrdersSent: Integer
+  + isBusiness: Boolean
+  + companyName: String
+  + deliveryInstructions: String
+}
+
+class Driver {
+  + identityVerified: Boolean
+  + identityDocument: String
+  + currentLocation: Coordinates
+  + isAvailable: Boolean
+  + totalDeliveries: Integer
+}
+
+class Delivery {
+  + id: String
+  + trackingCode: String
+  + pickupAddress: Address
+  + deliveryAddress: Address
+  + packageDetails: Package
+  + status: DeliveryStatus
+  + currentLocation: Coordinates
+  + estimatedTime: Integer
+  + distance: Double
+  + createdAt: Date
+  + updatedAt: Date
+}
+
+class Address {
+  + street: String
+  + city: String
+  + postalCode: String
+  + country: String
+  + coordinates: Coordinates
+  + instructions: String
+}
+
+class DeliveryHistory {
+  + id: String
+  + deliveryId: String
+  + oldStatus: DeliveryStatus
+  + newStatus: DeliveryStatus
+  + changedBy: String
+}
+
+class Package {
+  + description: String
+  + weight: Double
+  + dimensions: String
+  + value: Double
+  + isFragile: Boolean
+  + photo: String
+}
+
+class Rating {
+  + id: String
+  + rating: Integer
+  + comment: String
+  + createdAt: Date
+}
+
+class Notification {
+  + id: String
+  + userId: String
+  + title: String
+  + message: String
+  + isRead: Boolean
+  + createdAt: Date
+}
+
+class Vehicle {
+  + type: VehicleType
+  + plateNumber: String
+  + color: String
+  + model: String
+  + year: Integer
+}
+
+' Relationships
+
+' Inheritance
+User <|-- Admin
+User <|-- Sender
+User <|-- Driver
+
+' Associations
+Driver "1" --> "1" Coordinates : currentLocation
+Driver "1" --> "1" Vehicle : drives
+
+Sender "1" --> "0..*" Delivery : places
+Driver "1" --> "0..*" Delivery : handles
+Delivery "1" --> "1" Address : pickup
+Delivery "1" --> "1" Address : delivery
+Delivery "1" --> "1" Package : contains
+Delivery "1" --> "1" DeliveryStatus : has
+Delivery "1" --> "0..*" DeliveryHistory : generates
+Delivery "1" --> "0..*" Rating : receives
+
+User "1" --> "0..*" Notification : receives
+User "1" --> "0..*" Rating : gives
+
+' Composition
+Address *-- "1" Coordinates : has
+
+@enduml
